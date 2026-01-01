@@ -1,0 +1,176 @@
+{
+  "info": {
+    "name": "Spring Boot REST Service",
+    "description": "Colección de endpoints para probar el servicio REST",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Test Endpoint",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/mensajes/test",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "mensajes", "test"]
+        }
+      }
+    },
+    {
+      "name": "2. GET Path Variable",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/mensajes/HolaMundo",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "mensajes", "HolaMundo"]
+        }
+      }
+    },
+    {
+      "name": "3. GET Query Parameters",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/mensajes?texto=Hola&prefijo=Inicio&sufijo=Fin",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "mensajes"],
+          "query": [
+            {"key": "texto", "value": "Hola"},
+            {"key": "prefijo", "value": "Inicio"},
+            {"key": "sufijo", "value": "Fin"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. POST Procesar Mensaje",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mensaje\": \"Hola desde Spring Boot\",\n  \"prefijo\": \"[INFO]\",\n  \"sufijo\": \"[OK]\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/mensajes/procesar",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "mensajes", "procesar"]
+        }
+      }
+    },
+    {
+      "name": "5. POST Mensaje Simple",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mensaje\": \"Mensaje simple\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/mensajes/simple",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "mensajes", "simple"]
+        }
+      }
+    },
+    {
+      "name": "6. GET Mayúsculas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/mensajes/mayusculas?texto=hola mundo",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "mensajes", "mayusculas"],
+          "query": [
+            {"key": "texto", "value": "hola mundo"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "7. GET Minúsculas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/mensajes/minusculas?texto=HOLA MUNDO",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "mensajes", "minusculas"],
+          "query": [
+            {"key": "texto", "value": "HOLA MUNDO"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "8. GET Invertir Mensaje",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/mensajes/invertir/hola",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "mensajes", "invertir", "hola"]
+        }
+      }
+    },
+    {
+      "name": "9. POST Repetir Mensaje",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mensaje\": \"Hola \"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/mensajes/repetir?veces=3",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "mensajes", "repetir"],
+          "query": [
+            {"key": "veces", "value": "3"}
+          ]
+        }
+      }
+    }
+  ]
+}
